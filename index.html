@@ -1,0 +1,132 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Central de Compras WinThor 227 — Compradora Ana</title>
+<style>
+:root{font-family:Inter,'Segoe UI',Arial,sans-serif;color:#162333;background:#f3f6fa;font-size:14px}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}header{background:#0c2837;color:white;padding:20px 28px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header .brand{display:flex;align-items:center;gap:13px}header .mark{width:40px;height:40px;display:grid;place-items:center;background:#17bd79;color:#062c20;border-radius:12px;font-size:21px;font-weight:900}h1{font-size:19px;margin:0;font-weight:750}header p{color:#a5c4d0;margin:4px 0 0;font-size:12px}.tag{border:1px solid #527684;color:#bbd4dc;border-radius:99px;padding:6px 11px;font-size:12px}.wrap{max-width:1550px;margin:auto;padding:24px}.top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px;margin-bottom:16px}.panel,.stat{background:white;border:1px solid #e1e7ed;border-radius:14px;box-shadow:0 2px 8px #102c4108}.stat{padding:17px}.stat b{font-size:26px;display:block;margin-top:8px;font-variant-numeric:tabular-nums}.muted{color:#6c7c8e}.stat small{color:#718398}.control{padding:17px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.button{border:0;border-radius:9px;background:#117e58;color:white;padding:10px 15px;font-weight:650}.button:hover{background:#0d6748}.button.secondary{background:#edf3f6;color:#264253}.button.outline{background:white;color:#264253;border:1px solid #d5e0e7}.subbar{background:white;border:1px solid #e1e7ed;border-radius:14px 14px 0 0;padding:18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tabs{display:flex;gap:5px;background:#edf2f5;border-radius:10px;padding:5px}.tab{border:0;border-radius:7px;background:transparent;color:#5f7082;padding:9px 14px;font-weight:600}.tab.active{background:#fff;color:#087752;box-shadow:0 1px 4px #173c4919}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.actions input{border:1px solid #d8e1e8;border-radius:8px;padding:10px;width:240px;max-width:100%}.sheetstatus{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 16px;background:#f8fafb;border-left:1px solid #e1e7ed;border-right:1px solid #e1e7ed;font-size:12px;color:#62798a;flex-wrap:wrap}.tablewrap{max-height:calc(100vh - 355px);min-height:390px;overflow:auto;border:1px solid #e1e7ed;background:white}table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%;font-family:'Arial Narrow',Arial,sans-serif;font-size:15px}th,td{border-bottom:1px solid #e7ebef;border-right:1px solid #edf0f4;height:34px;padding:4px 8px;white-space:nowrap}th{background:#e7f0ed;position:sticky;top:0;z-index:2;font-weight:700;color:#224939}th:first-child,td:first-child{position:sticky;left:0;z-index:3;background:#f5f8fa;font-family:Arial;font-size:11px;color:#91a1aa;text-align:right;min-width:46px}th:first-child{z-index:4;background:#dbe8e2}tbody tr:hover td{background:#f5fbf8}td:nth-child(3){min-width:290px;max-width:390px;overflow:hidden;text-overflow:ellipsis}td input{width:100%;min-width:72px;border:1px solid transparent;background:transparent;border-radius:4px;font-family:inherit;font-size:inherit;color:inherit;padding:4px;text-align:inherit}td input:focus{background:#fff;border:1px solid #15a574;outline:2px solid #15a57433}.editable{background:#fbfdfb}.right{text-align:right}.bad{color:#d14a4a;font-weight:700}.offer{color:#d33337;font-weight:700}.dot{color:#c1464f;font-weight:700}.footer{background:#fff;border:1px solid #e1e7ed;border-radius:0 0 14px 14px;padding:12px 17px;color:#768a99;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.notice{background:#e8f7ef;border:1px solid #c1ebd4;color:#166644;padding:12px 15px;border-radius:9px;margin-bottom:14px;display:none}.notice.show{display:block}.legend{font-size:12px;color:#667989;margin:12px 2px;line-height:1.65}.warn{color:#b36c16}.hide{display:none}@media(max-width:900px){.top{grid-template-columns:1fr 1fr}.wrap{padding:12px}.tablewrap{max-height:55vh}}@media(max-width:600px){.top{grid-template-columns:1fr}.tabs{width:100%}.tab{flex:1;padding:9px 6px}.actions input{width:150px}}
+</style></head><body>
+<header><div class="brand"><div class="mark">▦</div><div><h1>CENTRAL DE COMPRAS WINTHOR 227</h1><p>Compradora Ana · Leitor de PDF e Excel · três visualizações sincronizadas · motor de extração V4.5</p></div></div><span class="tag">Compradora Ana · Versão independente</span></header>
+<main class="wrap"><div id="notice" class="notice"></div><section class="top">
+<div class="panel control"><div style="flex:1;min-width:140px"><b>Relatório de origem</b><div class="muted" style="font-size:12px;margin-top:4px" id="fileName">Nenhum relatório carregado</div></div><label class="button" for="fileUpload">↥ Importar PDF ou Excel</label><input id="fileUpload" type="file" accept=".pdf,.xlsx,.xls,.xlsm" class="hide"></div>
+<div class="stat"><small>Registros na base</small><b id="count">0</b><span class="muted">Compartilhados pelos 3 modelos</span></div><div class="stat"><small>Produtos em oferta</small><b id="offers">0</b><span class="muted">Marcadores “Oferta” do relatório atual</span></div><div class="stat"><small>Quantidade CD (CX)</small><b id="cdTotal">0</b><span class="muted">Quantidades CD CX extraídas do PDF</span></div>
+</section>
+<section class="subbar"><div><div style="font-size:12px;color:#6b7a89;margin-bottom:8px">ESCOLHA A VISUALIZAÇÃO</div><nav class="tabs"><button class="tab active" data-view="simples">Simplificado</button><button class="tab" data-view="oferta">Oferta Ana</button><button class="tab" data-view="orcamento">Orçamento</button></nav></div><div class="actions"><input type="search" id="search" placeholder="Buscar código, produto ou EAN"><select id="rmode" class="button outline" title="Arredondamento da sugestão no Orçamento" style="padding:9px 10px"><option value="cx">Arredondar: caixa fechada</option><option value="un">Arredondar: unidade exata</option><option value="u10">Arredondar: múltiplo de 10 un</option></select><button class="button secondary" id="reset">✕ Limpar sessão</button><button class="button" id="export">↓ Exportar modelo</button></div></section>
+<div class="sheetstatus"><span id="status">Modelo simplificado · edite qualquer célula para sincronizar</span><span id="counter"></span></div>
+<div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+<div class="footer"><span>● Edição imediata na base compartilhada · Troque o modelo sem salvar</span><span>Visualização em Arial Narrow, 15 px · Rolagem horizontal para mais colunas</span></div>
+<div class="legend"><b>Como usar:</b> clique em <b>Importar PDF ou Excel</b> e escolha a Ficha Técnica por Fornecedor (Rotina 227) em PDF ou a planilha no layout já utilizado. O PDF é lido pelo mesmo motor da Central de Compras (colunas calibradas pelo cabeçalho, texto impresso em dobro, códigos de barras curtos e linhas quebradas entre páginas). As três visualizações usam a mesma base: editar uma célula atualiza as outras. No <b>Orçamento</b>, a sugestão é arredondada para cima conforme a opção escolhida (caixa fechada, unidade exata ou múltiplo de 10 unidades). Os dados ficam só neste navegador; as bibliotecas de leitura e exportação precisam de internet. PDFs digitalizados sem texto selecionável não são suportados. Os campos calculados do Orçamento devem ser validados contra a planilha original antes do uso operacional.</div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const sample=[];
+let data=structuredClone(sample),view='simples',searchText='',rmode='cx';
+try{rmode=localStorage.getItem('ana_rmode')||'cx'}catch(e){}
+const fields={simples:[['cod','COD'],['descricao','DESCRIÇÃO'],['ean','COD.BARRA'],['custo','CUSTO'],['pv','PV'],['margem','%'],['oferta','INDICADOR'],['ultima','ULT.ENT']],oferta:[['cod','COD'],['descricao','DESCRIÇÃO'],['ean','COD.BARRA'],['cx','CX'],['loja','LJ'],['ultima','ULT.ENT'],['qtult','qt.ult'],['custo','CUSTO'],['atual','ATUAL'],['ant1','ANT1'],['ant2','ANT2'],['ant3','ANT3'],['estoque','ESTOQUE'],['pend','PEND'],['cd','CD CX'],['oferta','OFERTA'],['pv','PV'],['margem','%']],orcamento:[['cod','COD'],['descricao','DESCRIÇÃO'],['ean','COD.BARRA'],['cx','CX'],['loja','LOJA'],['custo','CUSTO'],['atual','ATUAL'],['ant1','Ant.1'],['ant2','Ant.2'],['ant3','Ant.3'],['estoque','ESTOQ'],['pend','PEND'],['ultima','Ult.entrada'],['estpend','Est + Pend'],['maior','Maior Venda'],['vdia','V.DIA'],['necessidade','NEC. 30 dias'],['faltante','NEC.(-) Estoque'],['real','Nec. Real'],['conv','Conv. CX'],['sug','SUG. UNID'],['total','TOTAL VALOR']]};
+const derived=new Set(['margem','estpend','maior','vdia','necessidade','faltante','real','conv','sug','total']);
+const numeric=new Set(['cx','custo','pv','atual','ant1','ant2','ant3','estoque','pend','cd','qtult']);
+const money=new Set(['custo','pv','total']);
+const fmt=n=>Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const number=v=>{if(typeof v==='number')return Number.isFinite(v)?v:0;let s=String(v??'').trim().replace(/\s/g,'');if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(',','.');return Number(s)||0};
+function calc(row,k){let p=number(row.pv),c=number(row.custo),e=number(row.estoque),pd=number(row.pend),a=[row.atual,row.ant1,row.ant2,row.ant3].map(number),major=Math.max(...a),daily=major/30,need=daily*30,missing=need-e-pd,real=Math.max(0,missing),cx=Math.max(1,number(row.cx)),step=rmode==='un'?1:rmode==='u10'?10:cx,sug=Math.ceil((real+(e+pd===0?cx:0))/step)*step;return ({margem:c>0?((p/c)-1)*100:null,estpend:e+pd,maior:major,vdia:daily,necessidade:need,faltante:missing,real,conv:real/cx,sug,total:sug*c})[k]}
+function show(v,k){let n=derived.has(k)?calc(v,k):v[k];if(n===null||n===undefined||n==='')return k==='margem'?'#DIV/0!':'';if(k==='margem')return fmt(n)+'%';if(money.has(k)||['vdia','necessidade','faltante','real','conv'].includes(k))return fmt(n);return n}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const displayed=()=>data.map((r,i)=>({...r,_idx:i})).filter(r=>!searchText||[r.cod,r.descricao,r.ean,r.loja].some(x=>String(x).toLowerCase().includes(searchText)));
+function render(){let keys=fields[view],shown=displayed();document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===view));document.getElementById('thead').innerHTML='<tr><th>#</th>'+keys.map(([k,t])=>'<th>'+escapeHTML(t)+'</th>').join('')+'</tr>';document.getElementById('tbody').innerHTML=shown.slice(0,400).map(r=>'<tr><td>'+(r._idx+2)+'</td>'+keys.map(([k])=>{let val=show(r,k),isDerived=derived.has(k),align=numeric.has(k)||isDerived?'right':'',cls=(k==='oferta'? r.oferta==='Oferta'?'offer':'dot':k==='margem'&&val==='#DIV/0!'?'bad':'');return '<td class="'+align+' '+cls+(isDerived?'':' editable')+'">'+(isDerived?escapeHTML(val):'<input aria-label="'+k+'" data-row="'+r._idx+'" data-key="'+k+'" value="'+escapeHTML(val)+'" '+(numeric.has(k)?'inputmode="decimal"':'')+'>')+'</td>'}).join('')+'</tr>').join('');document.getElementById('count').textContent=data.length.toLocaleString('pt-BR');document.getElementById('offers').textContent=data.filter(r=>String(r.oferta).toLowerCase()==='oferta').length.toLocaleString('pt-BR');document.getElementById('cdTotal').textContent=data.reduce((n,r)=>n+number(r.cd),0).toLocaleString('pt-BR');document.getElementById('counter').textContent=shown.length+' linhas encontradas'+(shown.length>400?' · exibindo primeiras 400':'');document.getElementById('status').textContent=({simples:'Simplificado',oferta:'Oferta Ana',orcamento:'Orçamento'})[view]+' · Campos editáveis sincronizados na base';}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{view=b.dataset.view;render()});
+document.getElementById('rmode').value=rmode;document.getElementById('rmode').onchange=e=>{rmode=e.target.value;try{localStorage.setItem('ana_rmode',rmode)}catch(x){}render();toast('Sugestão do Orçamento: '+e.target.selectedOptions[0].text.replace('Arredondar: ',''))};document.getElementById('search').oninput=e=>{searchText=e.target.value.toLowerCase().trim();render()};
+const tb=document.getElementById('tbody');tb.addEventListener('input',e=>{let el=e.target;if(!el.matches('input[data-row]'))return;let r=data[Number(el.dataset.row)],k=el.dataset.key;if(r&&!derived.has(k))r[k]=el.value});tb.addEventListener('change',e=>{let el=e.target;if(!el.matches('input[data-row]'))return;let r=data[Number(el.dataset.row)],k=el.dataset.key;if(!r)return;r[k]=numeric.has(k)?number(el.value):el.value;if(k==='oferta')r[k]=String(el.value).trim().toLowerCase()==='oferta'?'Oferta':'.';render();toast('Alteração registrada na base. Os três modelos já estão sincronizados.')});
+document.getElementById('reset').onclick=()=>{if(!data.length)return;if(!confirm('Limpar a sessão? Os dados importados e as edições serão descartados.'))return;data=[];view='simples';searchText='';document.getElementById('search').value='';document.getElementById('fileName').textContent='Nenhum relatório carregado';render();toast('Sessão limpa')};
+function toast(s){let n=document.getElementById('notice');n.textContent=s;n.classList.add('show');setTimeout(()=>n.classList.remove('show'),3500)}
+function excelDate(x){if(typeof x==='number'&&x>1000){let d=new Date(Date.UTC(1899,11,30)+x*86400000);return String(d.getUTCDate()).padStart(2,'0')+'/'+String(d.getUTCMonth()+1).padStart(2,'0')+'/'+d.getUTCFullYear()}return String(x??'')}
+const cv=(a,i)=>a[i]??'';
+function fromRaw(a){let result=[],last=null;for(let r of a){let s=String(cv(r,1)).trim(),match=s.match(/^(\d+)\s+(.+)$/);if(!match){if(last&&!last.ean&&cv(r,2))last.ean=String(cv(r,2));continue}last={cod:match[1],descricao:match[2].trim(),ean:String(cv(r,2)).trim(),cx:number(cv(r,6)),loja:String(cv(r,9)).trim().padStart(2,'0'),ultima:excelDate(cv(r,10)),qtult:number(cv(r,14)),custo:number(cv(r,12)),atual:number(cv(r,15)),ant1:number(cv(r,18)),ant2:number(cv(r,20)),ant3:number(cv(r,23)),estoque:number(cv(r,27)),pend:number(cv(r,45)),cd:number(cv(r,30)),oferta:String(cv(r,33)).trim().toLowerCase()==='oferta'?'Oferta':'.',pv:number(cv(r,35)),percent:number(cv(r,38))};result.push(last)}return result}
+function fromAna(a){let result=[];for(let r of a.slice(1)){if(!/^\d+$/.test(String(cv(r,0)).trim()))continue;result.push({cod:String(cv(r,0)),descricao:String(cv(r,1)),ean:String(cv(r,2)),cx:number(cv(r,3)),loja:String(cv(r,4)).padStart(2,'0'),ultima:excelDate(cv(r,5)),qtult:number(cv(r,6)),custo:number(cv(r,7)),atual:number(cv(r,8)),ant1:number(cv(r,9)),ant2:number(cv(r,10)),ant3:number(cv(r,11)),estoque:number(cv(r,12)),pend:number(cv(r,13)),cd:number(cv(r,14)),oferta:String(cv(r,17)).trim().toLowerCase()==='oferta'?'Oferta':'.',pv:number(cv(r,18)),percent:number(cv(r,19))})}return result}
+function fromOrcamento(a){let result=[];for(let r of a.slice(2)){if(!/^\d+$/.test(String(cv(r,0)).trim()))continue;result.push({cod:String(cv(r,0)),descricao:String(cv(r,1)),ean:String(cv(r,2)),cx:number(cv(r,3)),loja:String(cv(r,4)).padStart(2,'0'),ultima:excelDate(cv(r,12)),qtult:0,custo:number(cv(r,5)),atual:number(cv(r,6)),ant1:number(cv(r,7)),ant2:number(cv(r,8)),ant3:number(cv(r,9)),estoque:number(cv(r,10)),pend:number(cv(r,11)),cd:0,oferta:'.',pv:0})}return result}
+// WinThor 227: motor de extração V4.5 (mesmo da Central de Compras), com colunas calibradas pelo cabeçalho de cada página.
+const num=s=>{if(s==null)return null;s=String(s).trim();if(!/^-?\d+(?:[.,]\d+)*$/.test(s))return null;
+  if(s.includes(','))return Number(s.replace(/\./g,'').replace(',','.'));
+  if(/^-?\d{1,3}(?:\.\d{3})+$/.test(s))return Number(s.replace(/\./g,''));
+  return Number(s)};
+const TALL=12; // palavras com altura >12pt são sobreposições (anotações), não dados do layout
+// Posição de referência (x0) dos rótulos do cabeçalho no layout calibrado
+const HEADER_REF={'Filial':274.2,'Valor':332.9,'Qtde':361.5,'Atual':389.4,'Ant1':425.0,'Ant2':458.0,'Ant3':491.8,'Disp':513.8,'Dias':598.1,'P.Venda':618.3,'Mg-Atual':653.5,'Mg-Winthor':687.5,'Compra':793.5};
+// Faixas pela borda direita (colunas numéricas alinhadas à direita), definidas entre colunas vizinhas
+const MAIN={emb:[261,275],branch:[275.5,288],box:[338,360],qty:[360.5,382],atual:[394,415],ant1:[428,452],ant2:[461,487],ant3:[494,516],stock:[518,546],fatcd:[548,563],pedcd:[575,596],days:[600,617],price:[622,657],margin:[660,692],mgw:[697,726],suggest:[755,792]};
+const SEC={unit:[338,360],daily:[409,426],week:[458,472],month:[494,512],cdcx:[600,617],pending:[778,802]};
+function calib(words){let d=[];for(let t of words){let r=HEADER_REF[t[4]];if(r!=null&&t[1]>110&&t[1]<146)d.push(t[0]-r)}
+  if(d.length<4)return null;d.sort((a,b)=>a-b);return d[d.length>>1]}
+function val(w,[l,r],dx){let a=w.filter(t=>t[2]>=l+dx&&t[2]<=r+dx&&num(t[4])!==null);return a.length===1?num(a[0][4]):a.length>1?NaN:null}
+// Anotação do comprador: FreeText do PDF (marcada 'A' na importação) ou texto sobreposto com altura >12pt
+const isNote=t=>t[5]==='A'||(t[3]-t[1]>TALL&&t[0]>45);
+// palavras idênticas na mesma posição (±0,8 pt) = texto impresso em dobro: mantém uma só
+function dedupe(ws){let seen=new Map,out=[];for(let t of ws){let k=t[4]+'|'+(t[5]||'')+'|'+Math.round(t[1]/2),list=seen.get(k);
+    if(list&&list.some(u=>Math.abs(u[0]-t[0])<0.8&&Math.abs(u[1]-t[1])<0.8&&Math.abs(u[2]-t[2])<1.2))continue;if(!list)seen.set(k,list=[]);list.push(t);out.push(t)}return out}
+function extract(pages){let rows=[],orphans=[],current=null,dxs=[],noHeader=[],dx=0,dupWords=0;
+  for(let i=0;i<pages.length;i++){let pw=dedupe(pages[i]);dupWords+=pages[i].length-pw.length;let words=pw.filter(t=>!isNote(t)),tall=pw.filter(isNote);
+    let c=calib(words);if(c==null&&!words.some(t=>t[4]==='Pendente'))continue;if(c==null)noHeader.push(i+1);else dx=c;dxs.push(dx);
+    let secY=words.filter(t=>t[4]==='Pendente'||t[4]==='Unidade'||t[4]==='CustoRep').map(t=>t[1]);
+    let anchors=words.filter(t=>t[1]>140&&((t[0]>26+dx&&t[0]<42+dx&&/^\d{2,8}$/.test(t[4])&&!secY.some(y=>Math.abs(y-t[1])<2.5))||t[4]==='Pendente')).sort((a,b)=>a[1]-b[1]);
+    for(let a of anchors){let w=words.filter(t=>Math.abs(t[1]-a[1])<2.5);
+      if(a[4]==='Pendente'){if(!current){orphans.push(i+1);continue}
+        let o={};for(let k in SEC)o[k]=val(w,SEC[k],dx);
+        Object.assign(current,o,{oferta:w.some(t=>/oferta/i.test(t[4])&&t[0]>590+dx&&t[0]<665+dx),ean:w.find(t=>/^\d{4,14}$/.test(t[4])&&t[0]<90+dx)?.[4]||'',secondaryPage:i+1});rows.push(current);current=null}
+      else{if(current&&current.page===i+1&&current.code===a[4]&&Math.abs(current.y-a[1])<2.5)continue;
+        if(current){current.unpaired=true;rows.push(current);current=null}
+        let desc=w.filter(t=>t[0]>a[2]+1&&t[0]<237+dx).sort((p,q)=>p[0]-q[0]).map(t=>t[4]).join(' ');
+        current={page:i+1,y:a[1],dx,code:a[4],desc,date:w.find(t=>t[0]>284+dx&&t[0]<330+dx&&/^\d{2}\/\d{2}\/\d{4}$/.test(t[4]))?.[4]||''};
+        for(let k in MAIN)current[k]=val(w,MAIN[k],dx);
+        // número grande sobreposto (ex.: quantidade digitada à mão em azul) — só referência, nunca entra no cálculo
+        let near=tall.filter(t=>{let cy=(t[1]+t[3])/2;return cy>a[1]-4&&cy<a[1]+15});
+        let q=near.filter(t=>t[0]>515+dx&&t[0]<572+dx&&num(t[4])!==null),pv=near.filter(t=>t[0]>615+dx&&t[0]<662+dx&&num(t[4])!==null);
+        current.manual=q.length===1?num(q[0][4]):q.length>1?NaN:null;current.manualPrice=pv.length===1?num(pv[0][4]):null;
+        current.notes=near.filter(t=>!q.includes(t)&&!pv.includes(t)).map(t=>t[4]).join(' ')}}}
+  if(current){current.unpaired=true;rows.push(current)}
+  return {rows,orphans,noHeader,dupWords,dxMax:Math.max(0,...dxs.map(Math.abs))}}
+
+async function importPdf(f){
+ if(!window.pdfjsLib)throw Error('Biblioteca de PDF indisponível. Verifique a conexão com a internet.');
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ const doc=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+ let pages=[],pagesText=0;
+ for(let i=1;i<=doc.numPages;i++){
+  document.getElementById('status').textContent='Lendo PDF: página '+i+' de '+doc.numPages+'...';
+  if(i%3===0)await new Promise(r=>setTimeout(r,0));
+  const p=await doc.getPage(i),v=p.getViewport({scale:1}),c=await p.getTextContent(),sx=842/v.width,sy=595.5/v.height,w=[];
+  if(c.items.length)pagesText++;
+  for(const t of c.items){if(!t.str||!t.transform)continue;const x=t.transform[4]*sx,y=(v.height-t.transform[5]-t.height*.82)*sy,width=t.width*sx;
+   for(const m of t.str.matchAll(/\S+/g)){const l=x+width*m.index/t.str.length,r=l+width*m[0].length/t.str.length;w.push([l,y,r,y+t.height*sy,m[0]])}}
+  // anotações FreeText (quantidades digitadas à mão) ficam marcadas e não entram como dados
+  for(const a of await p.getAnnotations()){if(a.subtype!=='FreeText')continue;const txt=(a.contentsObj?.str||'').trim();if(!txt)continue;const [x0,y0,x1,y1]=a.rect,ls=txt.split(/\r?\n/).filter(Boolean),lh=(y1-y0)/ls.length;
+   ls.forEach((ln,k)=>{for(const m of ln.trim().split(/\s+/))w.push([x0*sx,(v.height-y1+k*lh)*sy,x1*sx,(v.height-y1+(k+1)*lh)*sy,m,'A'])})}
+  pages.push(w);
+ }
+ if(!pagesText)throw Error('O PDF não possui texto selecionável. Precisa de OCR.');
+ const e=extract(pages),ok=v=>v!=null&&Number.isFinite(v)?v:0;
+ const records=e.rows.filter(r=>r.code&&Number.isFinite(r.branch)).map(r=>({cod:r.code,descricao:r.desc,ean:r.ean||'',cx:ok(r.emb),loja:String(r.branch).padStart(2,'0'),
+   ultima:r.date||'',qtult:ok(r.qty),custo:ok(r.unit),atual:ok(r.atual),ant1:ok(r.ant1),ant2:ok(r.ant2),ant3:ok(r.ant3),estoque:ok(r.stock),pend:ok(r.pending),
+   cd:ok(r.cdcx),oferta:r.oferta?'Oferta':'.',pv:ok(r.price),percent:ok(r.margin),dias:ok(r.days),_page:r.page,_revisar:!!(r.unpaired||[r.emb,r.stock,r.unit,r.ant1,r.ant2,r.ant3].some(v=>v==null||!Number.isFinite(v)))}));
+ if(!records.length)throw Error('Nenhum registro do WinThor 227 reconhecido. Verifique se é a Ficha Técnica por Fornecedor.');
+ return {records,pages:doc.numPages,info:{orfaos:e.orphans.length,dup:e.dupWords,revisar:records.filter(r=>r._revisar).length}};
+}
+async function importExcel(f){
+ if(!window.XLSX)throw Error('Leitor Excel indisponível. Verifique a conexão com a internet.');
+ const wb=XLSX.read(await f.arrayBuffer(),{type:'array',cellDates:false}),ws=wb.Sheets[wb.SheetNames.includes('Report')?'Report':wb.SheetNames[0]];
+ const rows=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true}),title=String(cv(rows[0]||[],0)).trim().toUpperCase();
+ return {records:title==='COD'?fromAna(rows):String(cv(rows[1]||[],0)).trim().toUpperCase()==='COD'?fromOrcamento(rows):fromRaw(rows)};
+}
+document.getElementById('fileUpload').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ const previous=document.getElementById('status').textContent;
+ try{
+  const isPdf=/\.pdf$/i.test(f.name);
+  document.getElementById('status').textContent='Lendo '+f.name+'...';
+  const result=isPdf?await importPdf(f):await importExcel(f),res=result.records;
+  if(!res.length)throw Error('Nenhum registro reconhecido.');
+  const inf=result.info;if(data.length&&!confirm('Arquivo: '+f.name+'\n'+res.length+' registros identificados'+(inf?' ('+inf.revisar+' com campo incompleto, '+inf.orfaos+' linhas órfãs)':'')+'.\nSubstituir dados desta sessão?'))return;
+  data=res;view='simples';searchText='';document.getElementById('search').value='';
+  document.getElementById('fileName').textContent=f.name+(result.pages?' · '+result.pages+' páginas':'');
+  render();toast(res.length+' registros carregados. Três modelos sincronizados.');
+ }catch(err){alert('Falha na leitura: '+err.message);document.getElementById('status').textContent=previous}
+ finally{e.target.value='';if(data.length)render()}
+};
+document.getElementById('export').onclick=()=>{let keys=fields[view];let mat=[keys.map(c=>c[1]),...data.map(r=>keys.map(([k])=>{let val=derived.has(k)?calc(r,k):r[k];return val===null?'':val}))];let nome='Modelo_'+view;if(window.XLSX){let wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(mat);XLSX.utils.book_append_sheet(wb,ws,'Relatorio');XLSX.writeFile(wb,nome+'.xlsx')}else{let csv='\ufeff'+mat.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(';')).join('\r\n');let url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=nome+'.csv';a.click();URL.revokeObjectURL(url)}toast('Modelo exportado')};
+render();
+</script></body></html>

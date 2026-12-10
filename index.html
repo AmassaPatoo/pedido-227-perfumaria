@@ -68,7 +68,7 @@ function renderPreco(){fillLojas();document.querySelectorAll('.tab[data-view]').
    +'<tr class="t"><td>2</td><td></td><td class="big">INICIO</td>'+blank(nc-2)+'</tr>'
    +'<tr class="t"><td>3</td>'+blank(nc)+'</tr>'
    +'<tr><td>4</td><td class="g h">COD BDC</td><td class="g h l">DESCRIÇÃO</td><td class="g h">COD BARRAS</td><td class="g h">CUSTO COMPRA</td><td class="g h">PDV NORMAL</td><td class="g h">MR%</td><td class="g h">PDV NOVO</td><td class="g h">MR%</td><td class="g c red" style="background:#fff">OFERTAS</td><td class="g h sm">FORNEC PAGA</td><td class="g h sm">VALOR AÇÃO</td><td class="g h">ESTOQUE</td>'+(det?'<td class="g h">STATUS LOJA</td><td class="g h">LOJAS SEM ESTOQUE</td><td class="g h">LOJAS COM ESTOQUE</td>':'<td class="g h">STATUS</td><td class="g h">LOJAS SEM ESTOQUE</td>')+'</tr>';
-  const n=Math.max(67,rows.length);
+  const n=rows.length;   // prévia do tamanho do PDF, igual ao arquivo exportado
   for(let i=0;i<n;i++){const r=rows[i],ln=i+5;
     if(!r){h+='<tr><td>'+ln+'</td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g c">#DIV/0!</td><td class="g c">R$ -</td><td class="g c">#DIV/0!</td><td class="g c"></td><td class="g c">R$ -</td><td class="g c">R$ -</td><td class="g"></td>'+blank(nc-12)+'</tr>';continue}
     const D=r.custo,E=r.pv,I=number(ofertaI[r.cod]),G=D*1.3,J=G-I,K=r.estoque*J;
@@ -123,12 +123,21 @@ async function exportPrecoOferta(rows,modo=modoOferta){
     put(row,'L'+n,r.estoque);put(row,'M'+n,r.status);
     if(!det){cellOf(row,'M'+n).setAttribute('s',r.status==='OK'?X.sok:X.snt);if(r.status==='OK')put(row,'N'+n,'Nenhuma');cellOf(row,'N'+n).setAttribute('s',X.left)}   // N só visual: 'Nenhuma' quando OK, vazio quando NT
     else{put(row,'N'+n,r.lojasNT);put(row,'O'+n,r.lojasOK);cellOf(row,'M'+n).setAttribute('s',r.status==='OK'?X.ok:X.nt);for(const [col,v] of [['N',r.lojasNT],['O',r.lojasOK]])cellOf(row,col+n).setAttribute('s',lista(v)?X.left:X.center)}
-    for(const c of row.getElementsByTagNameNS(NS,'c'))if(c.getElementsByTagNameNS(NS,'f').length){c.removeAttribute('t');for(const v of [...c.getElementsByTagNameNS(NS,'v')])c.removeChild(v)}});
+    // fórmulas do modelo, escritas por linha e já com o resultado (qualquer programa mostra o valor, mesmo sem recalcular)
+    const D=r.custo,E=r.pv,I=number(ofertaI[r.cod]),G=D*1.3,J=G-I,V={F:D?E/D-1:null,G,H:D?G/D-1:null,J,K:r.estoque*J};
+    for(const col of 'FGHJK'){const c=cellOf(row,col+n);clear(c);if(n>71)c.setAttribute('s',STY[col]);const f=doc.createElementNS(NS,'f');f.textContent=FX[col].replaceAll('#',n);c.appendChild(f);
+      const v=doc.createElementNS(NS,'v');if(V[col]==null){c.setAttribute('t','e');v.textContent='#DIV/0!'}else v.textContent=String(Math.round(V[col]*1e10)/1e10);c.appendChild(v)}});
+  // a planilha fica do tamanho do PDF: linhas do modelo que sobraram são removidas
+  const lastRow=Math.max(5,rows.length+4);for(const x of [...sd.getElementsByTagNameNS(NS,'row')])if(+x.getAttribute('r')>lastRow)sd.removeChild(x);last=lastRow;
   doc.getElementsByTagNameNS(NS,'dimension')[0]?.setAttribute('ref','A1:'+LC+last);
   // filtro no cabeçalho (linha 4 até a última linha preenchida), como no print
   const lastData=rows.length+4,af=doc.createElementNS(NS,'autoFilter');af.setAttribute('ref','A4:'+LC+lastData);
   const after=doc.getElementsByTagNameNS(NS,'sheetData')[0];after.parentNode.insertBefore(af,after.nextSibling);
   zip.file(P,new XMLSerializer().serializeToString(doc));
+  // calcChain aponta para células do modelo que podem ter sido removidas; o Excel recria ao abrir (fullCalcOnLoad)
+  if(zip.file('xl/calcChain.xml')){zip.remove('xl/calcChain.xml');
+    zip.file('xl/_rels/workbook.xml.rels',(await zip.file('xl/_rels/workbook.xml.rels').async('string')).replace(/<Relationship [^>]*calcChain[^>]*\/>/,''));
+    zip.file('[Content_Types].xml',(await zip.file('[Content_Types].xml').async('string')).replace(/<Override [^>]*calcChain[^>]*\/>/,''))}
   let wb=await zip.file('xl/workbook.xml').async('string');const nm=(wb.match(/<sheet name="([^"]+)"/)||[,'Planilha1'])[1].replace(/'/g,"''");
   if(!/_xlnm\._FilterDatabase/.test(wb))wb=wb.replace('</sheets>','</sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">\''+nm+'\'!$A$4:$'+LC+'$'+(rows.length+4)+'</definedName></definedNames>');
   wb=wb.replace(/<calcPr([^>]*?)\s*\/>/,(m,a)=>'<calcPr'+a.replace(/\sfullCalcOnLoad="[^"]*"/,'')+' fullCalcOnLoad="1"/>');zip.file('xl/workbook.xml',wb);

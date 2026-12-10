@@ -5,7 +5,7 @@
 <header><div class="brand"><div class="mark">▦</div><div><h1>PEDIDO 227 · PERFUMARIA</h1><p>WinThor Rotina 227 · Leitor de PDF e Excel · três visualizações sincronizadas · motor de extração V4.5</p></div></div><span class="tag">Pedido 227 · Perfumaria</span></header>
 <main class="wrap"><div id="notice" class="notice"></div><section class="top">
 <div class="panel control"><div style="flex:1;min-width:140px"><b>Relatório de origem</b><div class="muted" style="font-size:12px;margin-top:4px" id="fileName">Nenhum relatório carregado</div></div><label class="button" for="fileUpload">↥ Importar PDF ou Excel</label><input id="fileUpload" type="file" accept=".pdf,.xlsx,.xls,.xlsm" class="hide"></div>
-<div class="stat"><small>Registros na base</small><b id="count">0</b><span class="muted">Compartilhados pelos 3 modelos</span></div><div class="stat"><small>Produtos em oferta</small><b id="offers">0</b><span class="muted">Marcadores “Oferta” do relatório atual</span></div><div class="stat"><small>Quantidade CD (CX)</small><b id="cdTotal">0</b><span class="muted">Quantidades CD CX extraídas do PDF</span></div>
+<div class="stat"><small>Registros na base</small><b id="count">0</b><span class="muted">Compartilhados pelos 3 modelos</span></div><div class="stat"><small>Produtos em oferta</small><b id="offers">0</b><span class="muted">Marcadores “Oferta” do relatório atual</span></div><div class="stat"><small>Quantidade CD (CX)</small><b id="cdTotal">0</b><span class="muted">Quantidades Ped CD (azul) extraídas do PDF</span></div>
 </section>
 <section class="subbar"><div><div style="font-size:12px;color:#6b7a89;margin-bottom:8px">ESCOLHA A VISUALIZAÇÃO</div><nav class="tabs"><button class="tab active" data-view="simples">Estoque/Loja</button><button class="tab" data-view="oferta">Estoque/Venda</button><button class="tab" data-view="orcamento">Orçamento</button></nav></div><div class="actions"><select id="lojaBase" class="button outline" title="Loja usada como base da análise" style="padding:9px 10px"><option value="">Loja base: todas</option></select><button class="button secondary" id="reset">✕ Limpar sessão</button><button class="button" id="export">↓ Exportar modelo</button></div></section>
 <div class="sheetstatus"><span id="status">Modelo simplificado · edite qualquer célula para sincronizar</span><span id="counter"></span></div>
@@ -82,6 +82,8 @@ function extract(pages){let rows=[],orphans=[],current=null,dxs=[],noHeader=[],d
     for(let a of anchors){let w=words.filter(t=>Math.abs(t[1]-a[1])<2.5);
       if(a[4]==='Pendente'){if(!current){orphans.push(i+1);continue}
         let o={};for(let k in SEC)o[k]=val(w,SEC[k],dx);
+        // PEND = número impresso logo à direita da palavra "Pendente" (não a Sugestão da linha de cima)
+        let pnum=w.filter(t=>t[0]>a[2]&&t[0]<a[2]+90&&num(t[4])!==null).sort((p,q)=>p[0]-q[0]);if(pnum.length)o.pending=num(pnum[0][4]);
         Object.assign(current,o,{oferta:w.some(t=>/oferta/i.test(t[4])&&t[0]>590+dx&&t[0]<665+dx),ean:w.find(t=>/^\d{4,14}$/.test(t[4])&&t[0]<90+dx)?.[4]||'',secondaryPage:i+1});rows.push(current);current=null}
       else{if(current&&current.page===i+1&&current.code===a[4]&&Math.abs(current.y-a[1])<2.5)continue;
         if(current){current.unpaired=true;rows.push(current);current=null}
@@ -117,7 +119,7 @@ async function importPdf(f){
  const e=extract(pages),ok=v=>v!=null&&Number.isFinite(v)?v:0;
  const records=e.rows.filter(r=>r.code&&Number.isFinite(r.branch)).map(r=>({cod:r.code,descricao:r.desc,ean:r.ean||'',cx:ok(r.emb),loja:String(r.branch).padStart(2,'0'),
    ultima:r.date||'',qtult:ok(r.qty),custo:ok(r.unit),atual:ok(r.atual),ant1:ok(r.ant1),ant2:ok(r.ant2),ant3:ok(r.ant3),estoque:ok(r.stock),pend:ok(r.pending),
-   cd:ok(r.cdcx),oferta:r.oferta?'Oferta':'.',pv:ok(r.price),percent:ok(r.margin),dias:ok(r.days),_page:r.page,_revisar:!!(r.unpaired||[r.emb,r.stock,r.unit,r.ant1,r.ant2,r.ant3].some(v=>v==null||!Number.isFinite(v)))}));
+   cd:ok(r.pedcd),oferta:r.oferta?'Oferta':'.',pv:ok(r.price),percent:ok(r.margin),dias:ok(r.days),_page:r.page,_revisar:!!(r.unpaired||[r.emb,r.stock,r.unit,r.ant1,r.ant2,r.ant3].some(v=>v==null||!Number.isFinite(v)))}));
  if(!records.length)throw Error('Nenhum registro do WinThor 227 reconhecido. Verifique se é a Ficha Técnica por Fornecedor.');
  return {records,pages:doc.numPages,info:{orfaos:e.orphans.length,dup:e.dupWords,revisar:records.filter(r=>r._revisar).length}};
 }

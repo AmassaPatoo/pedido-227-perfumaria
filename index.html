@@ -56,29 +56,29 @@ function buildOferta(rows){
   return [...g.values()].map(rs=>{const lj=rs.filter(r=>!LOJA_CD.has(String(r.loja))),est=new Map(lj.map(r=>[String(r.loja),number(r.estoque)]));
     const nt=lojas.filter(l=>!(est.get(l)>0));   // zerado, negativo ou sem cadastro na loja
     return {cod:rs[0].cod,descricao:rs[0].descricao,ean:rs.find(r=>r.ean)?.ean||'',custo:moda(lj.map(r=>number(r.custo)))||moda(rs.map(r=>number(r.custo))),
-      pv:moda(lj.map(r=>number(r.pv))),estoque:lj.reduce((n,r)=>n+number(r.estoque),0),status:nt.length?'NT':'OK',lojasNT:listaLojas(nt,lojas.length),lojasOK:listaLojas(lojas.filter(l=>!nt.includes(l)),lojas.length)}})}
+      pv:moda(lj.map(r=>number(r.pv))),estoque:lj.reduce((n,r)=>n+number(r.estoque),0),status:nt.length?'NT':'OK',lojasNT:listaLojas(nt,lojas.length),lojasOK:listaLojas(lojas.filter(l=>!nt.includes(l)),lojas.length),jaOferta:rs.some(r=>String(r.oferta).toLowerCase()==='oferta')?'Oferta':'.'}})}
 const lista=v=>/\d/.test(v)&&!v.startsWith('Todas');   // lista de lojas à esquerda; '—' e 'Todas' centralizados
 const listaLojas=(ls,total)=>!ls.length?'—':ls.length===total?'Todas ('+total+' lojas)':ls.join(', ');
 const brl=n=>'R$ '+fmt(n),pct=n=>Number.isFinite(n)?Math.round(n*100)+'%':'#DIV/0!';
 function renderPreco(){fillLojas();document.querySelectorAll('.tab[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
-  const rows=buildOferta(data),det=modoOferta==='detalhado',nc=det?15:14,L='ABCDEFGHIJKLMNO'.slice(0,nc).split(''),e=s=>escapeHTML(s);
+  const rows=buildOferta(data),det=modoOferta==='detalhado',nc=det?16:15,L='ABCDEFGHIJKLMNOP'.slice(0,nc).split(''),e=s=>escapeHTML(s);
   document.getElementById('thead').innerHTML='<tr><th></th>'+L.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
   const blank=n=>'<td></td>'.repeat(n);
   let h='<tr class="t"><td>1</td><td></td><td class="yl">PREÇO</td>'+blank(nc-2)+'</tr>'
    +'<tr class="t"><td>2</td><td></td><td class="big">INICIO</td>'+blank(nc-2)+'</tr>'
    +'<tr class="t"><td>3</td>'+blank(nc)+'</tr>'
-   +'<tr><td>4</td><td class="g h">COD BDC</td><td class="g h l">DESCRIÇÃO</td><td class="g h">COD BARRAS</td><td class="g h">CUSTO COMPRA</td><td class="g h">PDV NORMAL</td><td class="g h">MR%</td><td class="g h">PDV NOVO</td><td class="g h">MR%</td><td class="g c red" style="background:#fff">OFERTAS</td><td class="g h sm">FORNEC PAGA</td><td class="g h sm">VALOR AÇÃO</td><td class="g h">ESTOQUE</td>'+(det?'<td class="g h">STATUS LOJA</td><td class="g h">LOJAS SEM ESTOQUE</td><td class="g h">LOJAS COM ESTOQUE</td>':'<td class="g h">STATUS</td><td class="g h">LOJAS SEM ESTOQUE</td>')+'</tr>';
+   +'<tr><td>4</td><td class="g h">COD BDC</td><td class="g h l">DESCRIÇÃO</td><td class="g h">COD BARRAS</td><td class="g h">CUSTO COMPRA</td><td class="g h">PDV NORMAL</td><td class="g h">MR%</td><td class="g h">PDV NOVO</td><td class="g h">MR%</td><td class="g c red" style="background:#fff">OFERTAS</td><td class="g h sm">FORNEC PAGA</td><td class="g h sm">VALOR AÇÃO</td><td class="g h">ESTOQUE</td>'+(det?'<td class="g h">STATUS LOJA</td><td class="g h">LOJAS SEM ESTOQUE</td><td class="g h">LOJAS COM ESTOQUE</td>':'<td class="g h">STATUS</td><td class="g h">LOJAS SEM ESTOQUE</td>')+'<td class="g h">JÁ EM OFERTA</td></tr>';
   const n=rows.length;   // prévia do tamanho do PDF, igual ao arquivo exportado
   for(let i=0;i<n;i++){const r=rows[i],ln=i+5;
     if(!r){h+='<tr><td>'+ln+'</td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g"></td><td class="g c">#DIV/0!</td><td class="g c">R$ -</td><td class="g c">#DIV/0!</td><td class="g c"></td><td class="g c">R$ -</td><td class="g c">R$ -</td><td class="g"></td>'+blank(nc-12)+'</tr>';continue}
-    const D=r.custo,E=r.pv,I=number(ofertaI[r.cod]),G=D*1.3,J=G-I,K=r.estoque*J;
+    const D=r.custo,E=r.pv,I=number(ofertaI[r.cod]),G=D*1.3,J=G-I,K=r.estoque*J,JO='<td class="g c '+(r.jaOferta==='Oferta'?'nt':'')+'">'+r.jaOferta+'</td>';
     h+='<tr><td>'+ln+'</td><td class="g ar">'+e(r.cod)+'</td><td class="g ar">'+e(r.descricao)+'</td><td class="g ar b">'+e(r.ean)+'</td><td class="g ar r">'+fmt(D)+'</td><td class="g ar">'+(E?String(E).replace('.',','):'0')+'</td>'
      +'<td class="g c">'+pct(E/D-1)+'</td><td class="g c">'+brl(G)+'</td><td class="g c">'+pct(G/D-1)+'</td>'
      +'<td class="g c"><input data-oferta="'+e(r.cod)+'" value="'+(ofertaI[r.cod]??'')+'" inputmode="decimal"></td><td class="g c">'+brl(J)+'</td><td class="g c">'+brl(K)+'</td><td class="g c">'+r.estoque.toLocaleString('pt-BR')+'</td>'
-     +(!det?'<td class="g c sg '+(r.status==='OK'?'ok':'nt')+'">'+r.status+'</td><td class="g lj">'+(r.status==='OK'?'Nenhuma':'')+'</td></tr>':'<td class="g c '+(r.status==='OK'?'ok':'nt')+'">'+r.status+'</td><td class="g lj'+(lista(r.lojasNT)?'':' cc')+'">'+e(r.lojasNT)+'</td><td class="g lj'+(lista(r.lojasOK)?'':' cc')+'">'+e(r.lojasOK)+'</td></tr>')}
+     +(!det?'<td class="g c sg '+(r.status==='OK'?'ok':'nt')+'">'+r.status+'</td><td class="g lj">'+(r.status==='OK'?'Nenhuma':'')+'</td>'+JO+'</tr>':'<td class="g c '+(r.status==='OK'?'ok':'nt')+'">'+r.status+'</td><td class="g lj'+(lista(r.lojasNT)?'':' cc')+'">'+e(r.lojasNT)+'</td><td class="g lj'+(lista(r.lojasOK)?'':' cc')+'">'+e(r.lojasOK)+'</td>'+JO+'</tr>')}
   document.getElementById('tbody').innerHTML=h;document.querySelector('.tablewrap table').className='xl';
   document.getElementById('counter').textContent=rows.length+' produtos · '+rows.filter(r=>r.status==='NT').length+' com NT';
-  document.getElementById('status').textContent='Preço Oferta · modelo '+(det?'Detalhado · M = status OK/NT · N = lojas sem estoque · O = lojas com estoque':'Simples · M = STATUS: OK (estoque em todas as lojas) ou NT')+' · L = estoque somado das lojas (sem o CD 02) · digite a oferta na coluna I';
+  document.getElementById('status').textContent='Preço Oferta · modelo '+(det?'Detalhado · M = status OK/NT · N = lojas sem estoque · O = lojas com estoque · P = já em oferta':'Simples · M = STATUS: OK (estoque em todas as lojas) ou NT · O = já em oferta')+' · L = estoque somado das lojas (sem o CD 02) · digite a oferta na coluna I';
   document.getElementById('count').textContent=data.length.toLocaleString('pt-BR')}
 // Exporta preenchendo o próprio arquivo modelo (estilos, cores, negritos e fórmulas ficam intactos); só grava valores a partir da linha 5.
 async function exportPrecoOferta(rows,modo=modoOferta){
@@ -109,10 +109,10 @@ async function exportPrecoOferta(rows,modo=modoOferta){
     +'<xf numFmtId="0" fontId="'+nf+'" fillId="'+nfl+'" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">'+al+'</xf>'
     +'<xf numFmtId="0" fontId="'+(nf+1)+'" fillId="'+nfl+'" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1">'+al+'</xf></cellXfs>');
   zip.file('xl/styles.xml',st);const X={ok:String(nx),nt:String(nx+1),left:String(nx+2),center:String(nx+3),sok:String(nx+4),snt:String(nx+5)};
-  const det=modo==='detalhado',LC=det?'O':'N',SP=det?'1:15':'1:14';
-  const r4=rowOf(4);r4.setAttribute('spans',SP);(det?[['M','STATUS LOJA'],['N','LOJAS SEM ESTOQUE'],['O','LOJAS COM ESTOQUE']]:[['M','STATUS'],['N','LOJAS SEM ESTOQUE']]).forEach(([c,t])=>{put(r4,c+'4',t);cellOf(r4,c+'4').setAttribute('s','7')}); // s=7 = estilo do cabeçalho ESTOQUE
+  const det=modo==='detalhado',JC=det?'P':'O',LC=JC,SP=det?'1:16':'1:15';
+  const r4=rowOf(4);r4.setAttribute('spans',SP);(det?[['M','STATUS LOJA'],['N','LOJAS SEM ESTOQUE'],['O','LOJAS COM ESTOQUE']]:[['M','STATUS'],['N','LOJAS SEM ESTOQUE']]).concat([[JC,'JÁ EM OFERTA']]).forEach(([c,t])=>{put(r4,c+'4',t);cellOf(r4,c+'4').setAttribute('s','7')}); // s=7 = estilo do cabeçalho ESTOQUE
   const cols=doc.getElementsByTagNameNS(NS,'cols')[0];for(const c of [...cols.getElementsByTagNameNS(NS,'col')])if(+c.getAttribute('max')>=13)cols.removeChild(c);
-  (det?[[13,16,2],[14,40,2],[15,40]]:[[13,16,2],[14,30,2],[15,13.28515625]]).forEach(([i,w,sty])=>{const c=doc.createElementNS(NS,'col');c.setAttribute('min',i);c.setAttribute('max',i);c.setAttribute('width',w);if(sty)c.setAttribute('style',sty);c.setAttribute('customWidth','1');cols.appendChild(c)});   // simples: N = LOJAS SEM ESTOQUE (visual); O volta à largura do modelo
+  (det?[[13,16,2],[14,40,2],[15,40],[16,16,2]]:[[13,16,2],[14,30,2],[15,16,2]]).forEach(([i,w,sty])=>{const c=doc.createElementNS(NS,'col');c.setAttribute('min',i);c.setAttribute('max',i);c.setAttribute('width',w);if(sty)c.setAttribute('style',sty);c.setAttribute('customWidth','1');cols.appendChild(c)});   // simples: N = LOJAS SEM ESTOQUE (visual); O volta à largura do modelo
   let last=71;
   rows.forEach((r,i)=>{const n=i+5,row=rowOf(n);row.setAttribute('spans',SP);
     if(n>71){row.setAttribute('ht','15.75');row.setAttribute('customHeight','1');   // além do modelo: mesma formatação e fórmulas da linha 71
@@ -123,6 +123,7 @@ async function exportPrecoOferta(rows,modo=modoOferta){
     put(row,'L'+n,r.estoque);put(row,'M'+n,r.status);
     if(!det){cellOf(row,'M'+n).setAttribute('s',r.status==='OK'?X.sok:X.snt);if(r.status==='OK')put(row,'N'+n,'Nenhuma');cellOf(row,'N'+n).setAttribute('s',X.left)}   // N só visual: 'Nenhuma' quando OK, vazio quando NT
     else{put(row,'N'+n,r.lojasNT);put(row,'O'+n,r.lojasOK);cellOf(row,'M'+n).setAttribute('s',r.status==='OK'?X.ok:X.nt);for(const [col,v] of [['N',r.lojasNT],['O',r.lojasOK]])cellOf(row,col+n).setAttribute('s',lista(v)?X.left:X.center)}
+    put(row,JC+n,r.jaOferta);cellOf(row,JC+n).setAttribute('s',r.jaOferta==='Oferta'?X.nt:X.center);   // já em oferta: 'Oferta' (vermelho) ou '.'
     // fórmulas do modelo, escritas por linha e já com o resultado (qualquer programa mostra o valor, mesmo sem recalcular)
     const D=r.custo,E=r.pv,I=number(ofertaI[r.cod]),G=D*1.3,J=G-I,V={F:D?E/D-1:null,G,H:D?G/D-1:null,J,K:r.estoque*J};
     for(const col of 'FGHJK'){const c=cellOf(row,col+n);clear(c);if(n>71)c.setAttribute('s',STY[col]);const f=doc.createElementNS(NS,'f');f.textContent=FX[col].replaceAll('#',n);c.appendChild(f);
